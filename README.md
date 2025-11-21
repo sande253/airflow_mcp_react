@@ -1,3 +1,7 @@
+# RUN THIS COMMAND AFTER CLONING
+
+## npm install react react-dom framer-motion lucide-react react-icons react-router-dom && npm install -D tailwindcss postcss autoprefixer
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
