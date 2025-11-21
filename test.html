@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>SmoothType Test</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial;
+    }
+    canvas {
+      background: #222;
+      padding: 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+<canvas id="smoothCanvas" width="800" height="120"></canvas>
+
+<script>
+const canvas = document.getElementById('smoothCanvas');
+const ctx = canvas.getContext('2d');
+
+let text = "";
+let targetX = 20;
+let currentX = 20;
+
+// FPS-style smooth animation loop
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  ctx.font = "32px Arial";
+  ctx.fillStyle = "white";
+  ctx.textBaseline = "middle";
+
+  // Lerp caret position for smooth glide
+  currentX += (targetX - currentX) * 0.25;
+
+  // Draw existing text
+  ctx.fillText(text, 20, canvas.height / 2);
+
+  // Draw caret
+  ctx.fillRect(currentX, canvas.height / 2 - 20, 2, 35);
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Update text + caret target smoothly
+document.addEventListener("keydown", e => {
+  if (e.key.length === 1) {
+    text += e.key;
+  } else if (e.key === "Backspace") {
+    text = text.slice(0, -1);
+  }
+
+  // Measure text width to position caret
+  ctx.font = "32px Arial";
+  targetX = 20 + ctx.measureText(text).width;
+});
+</script>
+</body>
+</html>
